@@ -33,9 +33,9 @@ htdocs/
    - Anda bisa mengganti password sebelum upload (atau setelah ekstrak via File Manager InfinityFree).
    - Buka `password.php` (bukan lagi `index.php`):
      ```php
-     $APP_PASSWORD = 'mejapdf123';
+     $APP_PASSWORD = 'GANTI-DENGAN-PASSWORD-ANDA';
      ```
-   - Ubah `'mejapdf123'` menjadi password Anda sendiri (disarankan kombinasi huruf, angka, simbol; atau hash PHP `password_hash()`).
+   - Ubah `'GANTI-DENGAN-PASSWORD-ANDA'` menjadi password Anda sendiri, minimal 12 karakter (disarankan kombinasi huruf, angka, simbol; atau hash PHP `password_hash()`).
 
 2. **Ekstrak / timpa ke `htdocs/`**
    - **Cara A (File Manager InfinityFree):** masuk ke folder `htdocs/`, upload `meja_pdf_htdocs.zip`, lalu klik kanan → **Extract** (jika ekstrak via web File Manager gagal karena batas ukuran/timeout, gunakan Cara B).
