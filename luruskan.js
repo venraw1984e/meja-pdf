@@ -45,8 +45,13 @@
     for (let y = 0; y < H; y++) { let s = 0; const o = y * W; for (let x = 0; x < W; x++) s += b[o + x]; r[y] = s; }
     return r;
   }
-  function profScore(b, W, H) {
-    const r = rowSums(b, W, H); let tot = 0, d2 = 0;
+  function profScore(b, W, H, smooth) {
+    let r = rowSums(b, W, H); let tot = 0, d2 = 0;
+    if (smooth > 1) { /* haluskan: pola rapat antarhuruf hilang, pola antarbaris (lebih lebar) tetap */
+      const s = new Float64Array(H), k = smooth; let acc = 0;
+      for (let y = 0; y < H; y++) { acc += r[y]; if (y >= k) acc -= r[y - k]; s[y] = acc / Math.min(k, y + 1); }
+      r = s;
+    }
     for (let y = 0; y < H; y++) tot += r[y];
     for (let y = 1; y < H; y++) { const d = r[y] - r[y - 1]; d2 += d * d; }
     return d2 / (tot + 1);
@@ -151,19 +156,22 @@
     const b = binar(gray, W, H);
     let ink = 0; for (let i = 0; i < b.length; i++) ink += b[i];
     if (ink > b.length * .35 || ink < 500) return { rot: 0, skew: 0, status: 'kosong' };
-    const c = noLines(b, W, H), a0 = profScore(c, W, H), a90 = profScore(transpose(c, W, H), H, W), ratio = a90 / (a0 + 1e-9);
+    const k = (root.LURUS_SMOOTH !== undefined) ? root.LURUS_SMOOTH : Math.max(3, Math.round(Math.max(W, H) / 225));
+    const c = noLines(b, W, H), a0 = profScore(c, W, H, k), a90 = profScore(transpose(c, W, H), H, W, k), ratio = a90 / (a0 + 1e-9);
     let base, bb, w, h;
-    if (ratio > 1.15) { base = 90; bb = rot90cw(b, W, H); w = H; h = W; }
-    else if (ratio < 1 / 1.15) { base = 0; bb = b; w = W; h = H; }
-    else return { rot: 0, skew: 0, status: 'ragu-sumbu' };
+    /* Ambang 1,5: semua pindaian uji (KK, KTP, sertifikat, SPPT, surat) punya rasio >= 2,2;
+       halaman nyaris tanpa baris teks (sampul, lambang) atau baris berisi teks berulang < 1,4. */
+    if (ratio > 1.5) { base = 90; bb = rot90cw(b, W, H); w = H; h = W; }
+    else if (ratio < 1 / 1.5) { base = 0; bb = b; w = W; h = H; }
+    else return { rot: 0, skew: 0, status: 'ragu-sumbu', ratio };
     const sk = skewAngle(bb, w, h);
     const bs = Math.abs(sk) > .1 ? rotSmall(bb, w, h, sk) : bb;
     /* Dua petunjuk harus sepakat; bila bertentangan atau sama-sama lemah -> ragu (halaman tidak dibalik). */
     const A = ascender(bs, w, h) * 8, M = mass(bs, w, h);
     const sa = Math.abs(A) >= 0.05 ? Math.sign(A) : 0, sm = Math.abs(M) >= 0.03 ? Math.sign(M) : 0;
     const s = sa && sm && sa !== sm ? 0 : (sa || sm);
-    if (!s) return { rot: base, skew: sk, status: 'ragu-atas', axis: base };
-    return { rot: s > 0 ? base : (base + 180) % 360, skew: sk, status: 'ok', axis: base };
+    if (!s) return { rot: base, skew: sk, status: 'ragu-atas', axis: base, ratio };
+    return { rot: s > 0 ? base : (base + 180) % 360, skew: sk, status: 'ok', axis: base, ratio };
   }
 
   root.Luruskan = { detect };

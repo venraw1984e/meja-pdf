@@ -101,7 +101,7 @@ document.getElementById('tgPw').onclick=function(){
 <aside id="side">
   <h1>Meja PDF</h1>
   <nav id="nav" aria-label="Alat PDF"></nav>
-  <button id="help" type="button" class="helpbtn" title="Bantuan (F1)">❓ Bantuan</button>
+  <button id="help" type="button" class="helpbtn" title="Bantuan (F1)" aria-label="Bantuan">❓<span class="hlt"> Bantuan</span></button>
   <form class="logout-form" method="post">
     <input type="hidden" name="action" value="logout">
     <button type="submit" class="dng">Keluar</button>

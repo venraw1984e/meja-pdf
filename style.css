@@ -156,3 +156,8 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--pn);border:1px s
 .hlbody dt{font-weight:600;margin-top:8px}.hlbody dd{margin:2px 0 0 0;color:var(--mut)}
 kbd{font:12px ui-monospace,monospace;border:1px solid var(--ln);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:var(--bg)}
 @media (max-width:760px){.helpbtn{width:auto;margin:0;white-space:nowrap}.hlwrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}.hltoc{flex-direction:row;border-right:0;border-bottom:1px solid var(--ln);padding:0 0 6px}.hltoc button{white-space:nowrap}.dlg-box.help{height:92vh}}
+/* --- Penyesuaian HP --- */
+@media (max-width:760px){.helpbtn .hlt{display:none}.helpbtn{padding:6px 10px}
+  .g.cap input[type=text]{flex:1 1 100%;min-width:0}.g.cap #cKt{min-width:0}}
+/* kotak centang tetap terlihat di atas halaman putih (mode terang) */
+.ck{z-index:2;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 1px 4px rgba(0,0,0,.25)}

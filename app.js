@@ -638,6 +638,7 @@ function setTool(t){
   {const nv=$('#nav'),b=nv.querySelector('button.on');if(b&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:b.offsetLeft-nv.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}
   document.querySelectorAll('.g').forEach(g=>{const l=g.dataset.t.split(' ');g.hidden=!(l.includes('*')||l.includes(t))});
   $('#ht').textContent=TOOLS[t][1];$('#hd').textContent=TOOLS[t][2];
+  if(pages.length){const nf=new Set(pages.filter(p=>p.f).map(p=>p.f)).size;status(`${pages.length} halaman${nf?` dari ${nf} file`:''}${sel.size?`, ${sel.size} dipilih`:''}`)}/* pesan lama tidak terbawa ke menu lain */
   grid.querySelectorAll('.card .ed').forEach(b=>b.textContent=t==='scan'?'Edit Scan':'Edit halaman');
 }
 $('#nav').innerHTML=Object.entries(TOOLS).map(([k,v])=>`<button data-t="${k}">${v[0]}</button>`).join('');
@@ -698,7 +699,8 @@ $('#lr').onclick=async()=>{
       if(r.status==='kosong')continue;
       if(r.status==='ragu-sumbu'){p._ragu=true;ragu.push(no);continue}
       let rot=r.rot;
-      if(r.status==='ragu-atas'){const m=ikut(p,r.axis);if(m!==null){rot=m;diikutkan++}else{p._ragu=true;ragu.push(no)}}
+      /* ragu atas/bawah: ikut halaman lain di file yang sama; bila tidak ada yang bisa diikuti, JANGAN diputar */
+      if(r.status==='ragu-atas'){const m=ikut(p,r.axis);if(m!==null){rot=m;diikutkan++}else{rot=0;p._ragu=true;ragu.push(no)}}
       if(rot){turnPage(p,rot);diputar++}
       const sk=Math.abs(r.skew)>=0.3?r.skew:0;if(sk)dimiring++;p.sk=sk;
     }
