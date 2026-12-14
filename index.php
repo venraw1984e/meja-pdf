@@ -101,6 +101,7 @@ document.getElementById('tgPw').onclick=function(){
 <aside id="side">
   <h1>Meja PDF</h1>
   <nav id="nav" aria-label="Alat PDF"></nav>
+  <button id="help" type="button" class="helpbtn" title="Bantuan (F1)">❓ Bantuan</button>
   <form class="logout-form" method="post">
     <input type="hidden" name="action" value="logout">
     <button type="submit" class="dng">Keluar</button>
@@ -112,25 +113,39 @@ document.getElementById('tgPw').onclick=function(){
     <div class="g" data-t="*"><button id="add">+ Tambah PDF</button><button id="un" title="Batalkan langkah terakhir (Ctrl+Z)" disabled>↶ Batalkan</button><button id="reset" class="dng" title="Kosongkan semua halaman dan file" disabled>Mulai baru</button></div>
     <div class="g" data-t="*"><span id="chips"></span></div>
     <div class="g" data-t="hapus ekstrak putar ukuran"><button id="all" disabled>Pilih semua</button></div>
-    <div class="g" data-t="hapus"><button id="del" class="dng" disabled>Hapus halaman terpilih</button></div>
-    <div class="g" data-t="ekstrak"><button id="ex" class="pri" disabled>Unduh halaman terpilih</button></div>
+    <div class="g" data-t="hapus"><button id="del" class="dng" disabled>Hapus halaman terpilih</button><span class="mut">Centang kotak di pojok kartu halaman yang akan dihapus.</span></div>
+    <div class="g" data-t="ekstrak"><button id="ex" class="pri" disabled>Unduh halaman terpilih</button><span class="mut">Centang kotak di pojok kartu halaman yang ingin diambil.</span></div>
     <div class="g" data-t="pisah"><select id="sm" aria-label="Cara memisah"><option value="p">Satu file per halaman</option><option value="n">Setiap N halaman</option><option value="r">Rentang manual</option></select><input type="number" id="sn" value="2" min="1" aria-label="Jumlah halaman per file" hidden><input type="text" id="sr" placeholder="Contoh: 1-3, 4-6, 8" aria-label="Rentang halaman" hidden><button id="sp" class="pri" disabled>Pisah &amp; unduh ZIP</button></div>
-    <div class="g" data-t="putar"><button id="rl" disabled>↺ Putar kiri</button><button id="rr" disabled>↻ Putar kanan</button></div>
+    <div class="g" data-t="putar"><button id="lr" class="pri" disabled title="Deteksi halaman yang menyamping, terbalik, atau miring, lalu luruskan">✨ Luruskan otomatis</button><button id="rl" disabled>↺ Putar kiri</button><button id="rr" disabled>↻ Putar kanan</button><button id="r180" disabled>⇅ Balik 180°</button><button id="sk0" disabled title="Kembalikan kemiringan seperti semula">Batal luruskan miring</button><span class="mut" style="flex-basis:100%">Berlaku untuk halaman terpilih, atau semua halaman bila tidak ada yang dipilih. Halaman yang diluruskan kemiringannya disimpan sebagai gambar 200 dpi. Halaman bertanda ⚠ perlu dicek.</span></div>
     <div class="g" data-t="ukuran"><select id="sz" aria-label="Ukuran halaman" disabled><option value="">Ukuran asli</option><option value="595.28,841.89|A4">A4</option><option value="419.53,595.28|A5">A5</option><option value="841.89,1190.55|A3">A3</option><option value="612,792|Letter">Letter</option><option value="612,1008|Legal">Legal</option></select><button id="rs" disabled>Terapkan ukuran</button></div>
     <div class="g" data-t="teks"><span class="mut">Klik "Edit halaman" pada kartu untuk menambah teks, sorotan, gambar/tanda tangan (PNG/JPG), menutup tulisan lama, atau <b>menyensor permanen</b> data rahasia.</span></div>
     <div class="g" data-t="scan"><button id="openScan" class="pri" disabled>Buka Editor Scan</button><span class="mut">Edit langsung pada gambar scan: hapus area sesuai warna kertas, samakan gaya tulisan, pindah/salin, atau tukar potongan.</span></div>
     <div class="g" data-t="atur"><span class="mut">Seret kartu atau pakai ◀ ▶ untuk mengubah urutan. ⧉ menggandakan halaman, ＋ menyisipkan halaman kosong.</span></div>
     <div class="g" data-t="nomor"><select id="pn" aria-label="Posisi nomor"><option value="">Tanpa nomor</option><option value="c">Bawah tengah</option><option value="r">Bawah kanan</option><option value="l">Bawah kiri</option></select><select id="pf" aria-label="Format nomor"><option value="1">1, 2, 3</option><option value="2">Halaman 1 dari N</option></select></div>
     <div class="g" data-t="watermark"><input type="text" id="wm" placeholder="Teks watermark" maxlength="40" aria-label="Teks watermark"></div>
-    <div class="g" data-t="kecil"><label><input type="checkbox" id="au" checked> Otomatis</label><label>Target <input type="number" id="tg" value="500" min="20" step="50" disabled aria-label="Target ukuran file dalam KB"> KB</label><select id="qm" aria-label="Tingkat kejelasan tulisan"><option value="j">Tulisan jelas (disarankan)</option><option value="s">Seimbang</option><option value="k">Sekecil mungkin</option></select><label><input type="checkbox" id="gr"> Abu-abu</label><button id="cp" class="pri" disabled>Perkecil ukuran file</button><span class="mut" style="flex-basis:100%">Catatan: PDF hasil scan yang sudah terkompres (mis. dari iLovePDF) sering tidak bisa diperkecil lagi — bila begitu, file disimpan apa adanya. Fitur ini paling efektif untuk PDF yang belum pernah dikompres.</span></div>
+    <div class="g cap" data-t="cap">
+      <label><input type="checkbox" id="cOn"> Pasang cap</label>
+      <input type="text" id="cTx" value="SALINAN SESUAI ASLI" maxlength="40" aria-label="Teks cap">
+      <label><input type="checkbox" id="cTgOn" checked> Tanggal</label><input type="date" id="cTg" aria-label="Tanggal cap">
+      <input type="text" id="cKt" placeholder="Nama/NIP petugas (opsional)" maxlength="60" aria-label="Keterangan di bawah paraf">
+      <span class="paraf"><b>Paraf:</b><button id="cPdraw" type="button">✍ Gambar</button><button id="cPup" type="button">Unggah PNG/JPG</button><img id="cPimg" alt="Paraf" hidden><button id="cPdel" type="button" class="dng" hidden title="Hapus paraf">✕</button><input type="file" id="cPfi" accept="image/png,image/jpeg" hidden></span>
+      <span class="brk"></span>
+      <label>Posisi <select id="cPs" aria-label="Posisi cap"><option value="br">Kanan bawah</option><option value="bl">Kiri bawah</option><option value="tr">Kanan atas</option><option value="tl">Kiri atas</option></select></label>
+      <label>Warna <select id="cWr" aria-label="Warna cap"><option value="b">Biru</option><option value="m">Merah</option><option value="u">Ungu</option><option value="h">Hitam</option></select></label>
+      <label>Ukuran <select id="cUk" aria-label="Ukuran cap"><option value="s">Kecil</option><option value="m" selected>Sedang</option><option value="l">Besar</option></select></label>
+      <label>Halaman <select id="cHl" aria-label="Halaman yang dicap"><option value="all">Semua halaman</option><option value="sel">Hanya yang dicentang</option></select></label>
+      <button id="cPv" disabled>Pratinjau</button>
+      <span class="mut" style="flex-basis:100%">Cap ikut terpasang saat Unduh PDF dan Perkecil. Paraf hanya disimpan sementara di browser ini dan hilang saat halaman ditutup.</span>
+    </div>
+    <div class="g" data-t="kecil"><label>Batas ukuran <select id="tp" aria-label="Batas ukuran file"><option value="2048" selected>Di bawah 2 MB (batas unggah)</option><option value="1024">Di bawah 1 MB</option><option value="500">Di bawah 500 KB</option><option value="5120">Di bawah 5 MB</option><option value="c">Ukuran lain…</option><option value="auto">Otomatis (terkecil yang masih jelas)</option></select></label><label id="tgw" hidden><input type="number" id="tg" value="500" min="20" step="50" aria-label="Batas ukuran file dalam KB"> KB</label><label title="Bila beberapa PDF dibuka (mis. KK dan sertifikat), masing-masing diperkecil sendiri dan diunduh dalam satu ZIP"><input type="checkbox" id="pf2" checked> Tiap file terpisah</label><select id="qm" aria-label="Tingkat kejelasan tulisan"><option value="j">Tulisan jelas (disarankan)</option><option value="s">Seimbang</option><option value="k">Sekecil mungkin</option></select><label><input type="checkbox" id="gr"> Abu-abu</label><button id="cp" class="pri" disabled>Perkecil ukuran file</button><span class="mut" style="flex-basis:100%">Catatan: PDF hasil scan yang sudah terkompres (mis. dari iLovePDF) sering tidak bisa diperkecil lagi — bila begitu, file disimpan apa adanya. Fitur ini paling efektif untuk PDF yang belum pernah dikompres.</span></div>
     <span class="sp"></span>
     <span id="st">Belum ada PDF</span>
-    <div class="g" data-t="gabung hapus atur putar ukuran teks scan nomor watermark"><button class="pri" id="dl" disabled>Unduh PDF</button></div>
+    <div class="g" data-t="gabung hapus atur putar ukuran teks scan nomor watermark cap"><button class="pri" id="dl" disabled>Unduh PDF</button></div>
   </div>
   <input type="file" id="fi" accept="application/pdf,.pdf" multiple hidden>
 </header>
 <main>
-  <div id="empty"><h2 id="ht"></h2><p id="hd"></p><button id="add2">Pilih PDF</button><p style="margin:18px 0 0;font-size:13px">atau seret file PDF ke sini. File Anda aman: diproses di browser dan tidak diunggah.</p></div>
+  <div id="empty"><h2 id="ht"></h2><p id="hd"></p><button id="add2">Pilih PDF</button><p style="margin:14px 0 0"><button id="help2" type="button" class="lnk">Baru pertama kali? Lihat cara pakai</button></p><p style="margin:18px 0 0;font-size:13px">atau seret file PDF ke sini. File Anda aman: diproses di browser dan tidak diunggah.</p></div>
   <div id="grid"></div>
 </main>
 </div>
@@ -260,6 +275,85 @@ document.getElementById('tgPw').onclick=function(){
 <script src="vendor/pdf-lib.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
+<div id="pdDlg" class="dlg" hidden>
+  <div class="dlg-box">
+    <b>Gambar paraf</b>
+    <p class="mut" style="margin:4px 0 8px">Goreskan paraf dengan mouse, jari, atau pena.</p>
+    <canvas id="pdCv" width="600" height="240"></canvas>
+    <div class="scrow"><button id="pdClr" type="button">Hapus goresan</button><span class="sp"></span><button id="pdNo" type="button">Batal</button><button id="pdOk" type="button" class="pri">Pakai paraf</button></div>
+  </div>
+</div>
+<div id="pvDlg" class="dlg" hidden>
+  <div class="dlg-box pv">
+    <div class="scrow"><b>Pratinjau cap</b><span class="sp"></span><button id="pvNo" type="button" class="pri">Tutup</button></div>
+    <div class="pvwrap"><canvas id="pvCv"></canvas></div>
+  </div>
+</div>
+
+<div id="hlDlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="hlTtl">
+  <div class="dlg-box help">
+    <div class="scrow"><b id="hlTtl">Bantuan Meja PDF</b><span class="sp"></span><button id="hlNo" type="button" class="pri">Tutup (Esc)</button></div>
+    <div class="hlwrap">
+      <nav class="hltoc" id="hlToc" aria-label="Daftar isi bantuan"></nav>
+      <div class="hlbody" id="hlBody">
+        <section id="h-mulai" data-j="Mulai">
+          <h3>Mulai</h3>
+          <ol><li>Klik <b>+ Tambah PDF</b> atau seret file PDF ke halaman. Boleh beberapa file sekaligus.</li>
+          <li>Pilih menu di kiri (di HP: baris menu di atas, geser ke samping).</li>
+          <li>Setiap halaman tampil sebagai kartu. Centang kotak di pojok kartu untuk memilih halaman.</li>
+          <li>Klik <b>Unduh PDF</b> untuk menyimpan hasil.</li></ol>
+          <p class="tip">File diproses di browser Anda dan <b>tidak diunggah</b> ke server. Klik <b>Keluar</b> setelah selesai bila memakai komputer bersama.</p>
+        </section>
+        <section id="h-bphtb" data-j="Alur berkas BPHTB">
+          <h3>Alur cepat berkas BPHTB</h3>
+          <ol><li>Tambah PDF hasil pindai (KK, KTP, sertifikat, SPPT, dll.).</li>
+          <li><b>Putar &amp; luruskan</b> → <b>✨ Luruskan otomatis</b>. Cek kartu bertanda ⚠.</li>
+          <li><b>Cap salinan</b> → centang <b>Pasang cap</b>, isi tanggal, buat paraf, klik <b>Pratinjau</b>.</li>
+          <li><b>Perkecil</b> → pilih <b>Di bawah 2 MB</b>, biarkan <b>Tiap file terpisah</b> tercentang → <b>Perkecil ukuran file</b>. Hasilnya satu ZIP berisi tiap berkas.</li></ol>
+        </section>
+        <section id="h-gabung" data-j="Gabung"><h3>Gabung</h3><p>Tambahkan beberapa PDF, atur urutannya (seret kartu atau ◀ ▶), lalu <b>Unduh PDF</b>. Semua halaman menjadi satu file.</p></section>
+        <section id="h-hapus" data-j="Hapus halaman"><h3>Hapus halaman</h3><p>Centang halaman yang tidak diperlukan, lalu <b>Hapus halaman terpilih</b>. Atau klik ✕ di kartu. Salah hapus? <b>↶ Batalkan</b> (Ctrl+Z).</p></section>
+        <section id="h-atur" data-j="Atur urutan"><h3>Atur urutan</h3><p>Seret kartu ke posisi baru, atau pakai ◀ ▶. ⧉ menggandakan halaman, ＋ menyisipkan halaman kosong setelahnya.</p></section>
+        <section id="h-pisah" data-j="Pisah"><h3>Pisah</h3><p>Pilih cara: satu file per halaman, setiap N halaman, atau rentang manual (contoh <code>1-3, 4-6, 8</code>). Hasil diunduh sebagai satu ZIP.</p></section>
+        <section id="h-ekstrak" data-j="Ekstrak"><h3>Ekstrak</h3><p>Centang halaman yang ingin diambil, lalu <b>Unduh halaman terpilih</b>. File aslinya tidak berubah.</p></section>
+        <section id="h-putar" data-j="Putar &amp; luruskan"><h3>Putar &amp; luruskan</h3>
+          <p><b>✨ Luruskan otomatis</b> memeriksa setiap halaman: yang menyamping atau terbalik diputar, yang miring sedikit (hingga ±6°) diluruskan.</p>
+          <ul><li>Bila ragu, halaman mengikuti arah halaman lain dari file yang sama. Bila tetap ragu, kartu ditandai <b>⚠ cek arah</b> dan halaman <b>tidak</b> dibalik.</li>
+          <li><b>↺ / ↻</b> memutar 90°, <b>⇅ Balik 180°</b> untuk halaman terbalik.</li>
+          <li><b>Batal luruskan miring</b> mengembalikan kemiringan semula.</li>
+          <li>Berlaku untuk halaman yang dicentang, atau semua halaman bila tidak ada yang dicentang.</li></ul>
+          <p class="tip">Putar 90°/180° tidak mengurangi kualitas. Halaman yang diluruskan kemiringannya disimpan sebagai gambar 200 dpi (teksnya tidak bisa dicari/disalin).</p></section>
+        <section id="h-ukuran" data-j="Ukuran halaman"><h3>Ukuran halaman</h3><p>Pilih A4, A5, A3, Letter, atau Legal, lalu <b>Terapkan ukuran</b>. Isi halaman diperkecil/diperbesar agar pas tanpa terpotong.</p></section>
+        <section id="h-teks" data-j="Edit halaman"><h3>Edit halaman</h3><p>Klik <b>Edit halaman</b> pada kartu. Alat: <b>Teks</b>, <b>Sorot</b>, <b>Tutup (putih)</b>, <b>Sensor (hitam)</b>, <b>Gambar / TTD</b>. Pilih item lalu tekan <kbd>Del</kbd> untuk menghapusnya. Klik <b>Selesai</b> untuk kembali.</p>
+          <p class="tip">Untuk menyembunyikan NIK atau nomor rekening, pakai <b>Sensor (hitam)</b>. "Tutup (putih)" hanya menutupi tampilan; tulisan di baliknya masih ada.</p></section>
+        <section id="h-scan" data-j="Edit Scan"><h3>Edit Scan</h3><p>Untuk halaman hasil pindai: hapus area sesuai warna kertas, ambil gaya tulisan, tulis teks yang menyatu, pindah/salin, atau tukar dua potongan.</p>
+          <ul><li><kbd>Enter</kbd> menerapkan, <kbd>Esc</kbd> membatalkan, <kbd>F2</kbd> mengubah teks.</li><li>Geser objek dengan panah; <kbd>Shift</kbd>+panah = 10 px.</li></ul></section>
+        <section id="h-nomor" data-j="Nomor halaman"><h3>Nomor halaman</h3><p>Pilih posisi (bawah tengah/kanan/kiri) dan format (1, 2, 3 atau "Halaman 1 dari N"), lalu <b>Unduh PDF</b>.</p></section>
+        <section id="h-watermark" data-j="Watermark"><h3>Watermark</h3><p>Ketik teks (mis. <i>KHUSUS BPHTB</i>). Teks dipasang miring dan samar di tengah setiap halaman saat diunduh.</p></section>
+        <section id="h-cap" data-j="Cap salinan"><h3>Cap salinan</h3>
+          <ol><li>Centang <b>Pasang cap</b>. Teks bawaan <i>SALINAN SESUAI ASLI</i> bisa diganti.</li>
+          <li>Atur tanggal, dan isi nama/NIP petugas bila perlu.</li>
+          <li>Paraf: <b>✍ Gambar</b> (mouse, jari, atau pena) atau <b>Unggah PNG/JPG</b>. Latar putih otomatis dibuat transparan.</li>
+          <li>Pilih posisi, warna, ukuran, dan halaman (semua atau yang dicentang). Kartu yang akan dicap bertanda <b>CAP</b>.</li>
+          <li>Klik <b>Pratinjau</b> untuk melihat hasil, lalu <b>Unduh PDF</b> atau <b>Perkecil</b>.</li></ol>
+          <p class="tip">Paraf tidak disimpan: hilang saat halaman ditutup. Bila cap menutupi tulisan penting, pindahkan posisinya.</p></section>
+        <section id="h-kecil" data-j="Perkecil"><h3>Perkecil</h3>
+          <ul><li><b>Batas ukuran</b>: pilih batas unggah (2 MB, 1 MB, 500 KB, 5 MB) atau isi sendiri. <b>Otomatis</b> = sekecil mungkin selama tulisan masih jelas.</li>
+          <li><b>Tiap file terpisah</b>: bila beberapa PDF dibuka, masing-masing diperkecil sendiri dan diunduh dalam satu ZIP.</li>
+          <li>Bila masih terlalu besar: centang <b>Abu-abu</b> atau pilih mode <b>Sekecil mungkin</b>.</li></ul>
+          <p class="tip">Hasil perkecil berupa gambar (teks tidak bisa dicari). File yang sudah di bawah batas disimpan apa adanya.</p></section>
+        <section id="h-tanya" data-j="Tanya jawab"><h3>Tanya jawab</h3>
+          <dl><dt>Salah langkah?</dt><dd>Klik <b>↶ Batalkan</b> atau tekan <kbd>Ctrl</kbd>+<kbd>Z</kbd> (bisa berkali-kali).</dd>
+          <dt>Kartu bertanda ⚠ cek arah?</dt><dd>Aplikasi tidak yakin atas/bawahnya. Lihat kartunya; bila terbalik klik <b>⇅ Balik 180°</b> dengan halaman itu dicentang.</dd>
+          <dt>PDF tidak bisa diperkecil lagi?</dt><dd>Biasanya hasil scan yang sudah dikompres. Coba batas yang lebih besar, Abu-abu, atau pisah filenya.</dd>
+          <dt>File tidak bisa dibuka?</dt><dd>PDF mungkin rusak atau dikunci kata sandi. Buka dulu di aplikasi lain lalu simpan ulang.</dd>
+          <dt>Ingin mulai dari awal?</dt><dd>Klik <b>Mulai baru</b> untuk mengosongkan semua halaman.</dd></dl></section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="luruskan.js"></script>
 <script src="app.js"></script>
 <script src="scan.js"></script>
 </body>

@@ -16,6 +16,7 @@ htdocs/
 ├── style.css                  (tampilan aplikasi & editor scan, mendukung dark mode)
 ├── app.js                     (logika utama kelola & edit PDF)
 ├── scan.js                    (fitur Edit Scan: hapus warna kertas, ambil gaya, tulis menyatu, pindah/salin, tukar)
+├── luruskan.js                (deteksi halaman menyamping/terbalik/miring untuk "Luruskan otomatis")
 └── vendor/
     ├── jszip.min.js           (JSZip v3.10.1)
     ├── pdf-lib.min.js         (pdf-lib v1.17.1)
@@ -53,9 +54,13 @@ htdocs/
 
 ### A. Kelola & Edit PDF Biasa
 - **Gabung, Hapus halaman, Atur urutan, Ekstrak, Pisah (ZIP)**
-- **Putar** (`↺` / `↻` 90°) & **Ubah ukuran** (`A4`, `A5`, `A3`, `Letter`, `Legal`)
+- **Putar & luruskan**: `✨ Luruskan otomatis` mendeteksi halaman scan yang menyamping, terbalik, atau miring (hingga ±6°) lalu meluruskannya. Halaman yang ragu mengikuti arah halaman lain di file yang sama; bila tetap ragu ditandai `⚠ cek arah`. Juga `↺` / `↻` 90°, `⇅ Balik 180°`, dan `Batal luruskan miring`. Putaran 90°/180° tidak mengurangi kualitas; halaman yang diluruskan kemiringannya disimpan sebagai gambar 200 dpi.
+- **Ubah ukuran** (`A4`, `A5`, `A3`, `Letter`, `Legal`)
 - **Edit halaman**: tambah teks, sorot kuning, tutup putih, **Sensor hitam permanen** (meratakan halaman menjadi gambar agar teks rahasia benar-benar hilang), dan sisipkan gambar/tanda tangan (`PNG`/`JPG`)
-- **Nomor halaman**, **Watermark**, dan **Perkecil ukuran file**
+- **❓ Bantuan** (tombol di bawah daftar menu, atau tekan `F1`): panduan setiap menu, alur cepat berkas BPHTB, dan tanya jawab. Bantuan langsung membuka bagian menu yang sedang dipakai.
+- **Nomor halaman** dan **Watermark**
+- **Cap salinan**: cap `SALINAN SESUAI ASLI` (teks bisa diubah) beserta tanggal, paraf (digambar dengan mouse/jari atau unggah PNG/JPG; latar putih otomatis dibuat transparan), dan keterangan nama/NIP, di semua halaman atau halaman terpilih. Posisi, warna, dan ukuran bisa dipilih; ada `Pratinjau`. Paraf hanya ada di memori browser dan hilang saat halaman ditutup.
+- **Perkecil ukuran file** sampai **di bawah batas unggah** (2 MB, 1 MB, 500 KB, 5 MB, atau isi sendiri; atau Otomatis). Bila beberapa PDF dibuka, `Tiap file terpisah` memperkecil masing-masing (mis. KK dan sertifikat) lalu mengunduhnya dalam satu ZIP. Cap dan pelurusan ikut terbawa.
 
 ### B. Menu Baru: **Edit Scan**
 Semua pemrosesan dijalankan 100% di browser tanpa mengunggah PDF ke server:
